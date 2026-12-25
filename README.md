@@ -21,4 +21,5 @@ hugo new posts/2027-01-my-post/index.md # new post (page bundle)
 - `infra/`: OpenTofu for S3 + CloudFront + ACM + Route 53 + GitHub OIDC deploy role
 - `.github/workflows/deploy.yml`: build and deploy on push to `main`
 
-See [`infra/README.md`](infra/README.md) for the one-time AWS setup.
+See [`WORKFLOW.md`](WORKFLOW.md) for writing, updating and unpublishing posts, and
+[`infra/README.md`](infra/README.md) for the one-time AWS setup.

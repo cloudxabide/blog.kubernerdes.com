@@ -28,6 +28,7 @@ enableGitInfo = true
   author = "James Radtke"
   defaultTheme = "auto"
   ShowReadingTime = true
+  ShowLastMod = true
   ShowShareButtons = false
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
@@ -69,3 +70,7 @@ enableGitInfo = true
     name = "About"
     url = "/about/"
     weight = 40
+
+# lastmod comes from the post's last git commit; an explicit `lastmod:` in front matter overrides it.
+[frontmatter]
+  lastmod = ["lastmod", ":git", "date"]
