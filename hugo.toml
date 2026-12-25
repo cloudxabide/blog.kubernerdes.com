@@ -1,0 +1,71 @@
+baseURL = "https://blog.kubernerdes.com/"
+locale = "en-US"
+title = "Kubernerdes Blog"
+theme = "PaperMod"
+enableRobotsTXT = true
+enableGitInfo = true
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  series = "series"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]   # JSON powers PaperMod search
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.highlight]
+  noClasses = false
+  style = "monokai"
+
+[params]
+  env = "production"
+  description = "Homelab, Kubernetes, SUSE/Rancher, AWS and AI/LLM notes from the Kubernerdes lab."
+  author = "James Radtke"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  ShowRssButtonInSectionTermList = true
+
+  [params.homeInfoParams]
+    Title = "Kubernerdes Blog"
+    Content = "Build logs and lessons learned from the homelab: Kubernetes, SUSE/Rancher, AWS, and running AI at the edge."
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/cloudxabide"
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+
+  [params.editPost]
+    URL = "https://github.com/cloudxabide/blog.kubernerdes.com/tree/main/content"
+    Text = "Suggest a change"
+    appendFilePath = true
+
+[menu]
+  [[menu.main]]
+    name = "Posts"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    name = "Tags"
+    url = "/tags/"
+    weight = 20
+  [[menu.main]]
+    name = "Search"
+    url = "/search/"
+    weight = 30
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 40
