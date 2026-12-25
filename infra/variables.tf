@@ -34,6 +34,18 @@ variable "github_repo" {
   default     = "cloudxabide/blog.kubernerdes.com"
 }
 
+variable "github_owner_id" {
+  description = "Numeric GitHub user/org id (gh api users/<owner> -q .id)."
+  type        = string
+  default     = "47249757"
+}
+
+variable "github_repo_id" {
+  description = "Numeric GitHub repo id (gh api repos/<owner>/<repo> -q .id)."
+  type        = string
+  default     = "1511724537"
+}
+
 variable "create_github_oidc_provider" {
   description = "Set false if token.actions.githubusercontent.com already exists as an IAM OIDC provider in this account."
   type        = bool

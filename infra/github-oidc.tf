@@ -13,6 +13,12 @@ data "aws_iam_openid_connect_provider" "github" {
 }
 
 locals {
+  # GitHub's immutable subject format: repo:<owner>@<owner_id>/<repo>@<repo_id>:...
+  # IDs survive renames and can't be reclaimed by someone re-creating the same name.
+  github_owner        = split("/", var.github_repo)[0]
+  github_repo_name    = split("/", var.github_repo)[1]
+  github_subject_repo = "${local.github_owner}@${var.github_owner_id}/${local.github_repo_name}@${var.github_repo_id}"
+
   github_oidc_arn = var.create_github_oidc_provider ? aws_iam_openid_connect_provider.github[0].arn : data.aws_iam_openid_connect_provider.github[0].arn
 }
 
@@ -31,7 +37,7 @@ data "aws_iam_policy_document" "deploy_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repo}:ref:refs/heads/main"]
+      values   = ["repo:${local.github_subject_repo}:ref:refs/heads/main"]
     }
   }
 }
