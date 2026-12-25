@@ -51,3 +51,20 @@ variable "create_github_oidc_provider" {
   type        = bool
   default     = true
 }
+
+variable "monthly_budget_usd" {
+  description = "Monthly budget limit in USD."
+  type        = string
+  default     = "20"
+}
+
+variable "budget_alert_email" {
+  description = "Where budget alerts are sent. Set in terraform.tfvars (gitignored)."
+  type        = string
+}
+
+variable "budget_scope_to_project_tag" {
+  description = "true = only count resources tagged Project=<domain> (requires activating the Project cost allocation tag in Billing); false = whole account."
+  type        = bool
+  default     = false
+}
