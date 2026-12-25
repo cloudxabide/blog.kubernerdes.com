@@ -37,6 +37,13 @@ enableGitInfo = true
   TocOpen = false
   ShowRssButtonInSectionTermList = true
 
+  # Penguin icon shared with www.kubernerdes.com (emoji art via favicon.io).
+  [params.assets]
+    favicon = "/favicon.ico"
+    favicon16x16 = "/favicon-16x16.png"
+    favicon32x32 = "/favicon-32x32.png"
+    apple_touch_icon = "/favicon-32x32.png"   # no larger penguin exists yet
+
   [params.homeInfoParams]
     Title = "Kubernerdes Blog"
     Content = "Build logs and lessons learned from the homelab: Kubernetes, SUSE/Rancher, AWS, and running AI at the edge."
