@@ -5,7 +5,8 @@ function) → Route 53 alias in the existing `kubernerdes.com` zone, plus a GitH
 
 ## Apply
 
-Needs credentials that can manage S3, CloudFront, ACM, IAM and Route 53.
+Needs credentials that can manage S3, CloudFront, ACM, IAM and Route 53. The bucket
+`blog.kubernerdes.com` already existed and is adopted via `import` blocks in `main.tf`.
 
 ```bash
 cd infra

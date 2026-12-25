@@ -1,12 +1,21 @@
-data "aws_caller_identity" "current" {}
-
 data "aws_route53_zone" "this" {
   name         = var.hosted_zone_name
   private_zone = false
 }
 
 locals {
-  bucket_name = "${replace(var.domain_name, ".", "-")}-${data.aws_caller_identity.current.account_id}"
+  bucket_name = var.bucket_name
+}
+
+# The bucket was created by hand before this config existed; adopt it rather than recreate.
+import {
+  to = aws_s3_bucket.site
+  id = var.bucket_name
+}
+
+import {
+  to = aws_s3_bucket_public_access_block.site
+  id = var.bucket_name
 }
 
 # ---------- S3 (private; only CloudFront can read) ----------
@@ -114,7 +123,7 @@ resource "aws_acm_certificate_validation" "site" {
 
 # ---------- CloudFront ----------
 resource "aws_cloudfront_origin_access_control" "site" {
-  name                              = local.bucket_name
+  name                              = replace(var.domain_name, ".", "-")
   origin_access_control_origin_type = "s3"
   signing_behavior                  = "always"
   signing_protocol                  = "sigv4"

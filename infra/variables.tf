@@ -16,6 +16,12 @@ variable "domain_name" {
   default     = "blog.kubernerdes.com"
 }
 
+variable "bucket_name" {
+  description = "Existing S3 bucket for the site content (imported)."
+  type        = string
+  default     = "blog.kubernerdes.com"
+}
+
 variable "hosted_zone_name" {
   description = "Existing public Route 53 zone the site record goes in."
   type        = string
