@@ -34,6 +34,14 @@ Status: `idea` → `outline` → `draft` → `published`
 | 13 | Hybrid Rancher: Rancher Manager in AWS, workloads at home | idea | `OpenTofu/aws`, `Scripts/awsctl build`, Tailscale subnet routers, VPC CIDR vs home VLAN overlap. |
 | 14 | Air-gapped installs with Hauler | idea | `DeepDive/Airgap_Overview.md`; the Enclave environment's end goal. |
 
+## Series: AI at home (ExMachina)
+
+Source: [ExMachina](https://github.com/cloudxabide/ExMachina)
+
+| # | Working title | Status | Notes / source material |
+|---|---|---|---|
+| 21 | `ollamactl` and `vllmctl`: one-command local inference | idea | `bin/ollamactl` (Ollama + Open WebUI in one container: start/stop, update image, update models) vs `bin/vllmctl` (vLLM on DGX Spark / RTX cards). vllmctl angles: GPU profile auto-detected from `nvidia-smi` VRAM (small/medium/large) gates the model catalog, per-model `vllm serve` flags, optional LiteLLM proxy, keeping `HF_TOKEN` off the `docker run` command line. Shared `self-update` with sha256 check, and the bug where `cp` over a running bash script corrupted it (bash reads scripts incrementally; fix: download beside it, then `mv`). Could split: when to use Ollama vs vLLM / the self-update bug as its own short post. |
+
 ## Standalone
 
 | # | Working title | Status | Notes / source material |
